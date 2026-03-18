@@ -1,6 +1,6 @@
 // 기본 시급 (스토리지에 값이 없을 때 대비)
 let MY_HOURLY_WAGE = 10000; 
-let isProcessing = false; // 무한 루프 방지용 플래그
+let isProcessing = false;
 
 function injectSweatEquity() {
   if (isProcessing) return;
@@ -26,13 +26,11 @@ function injectSweatEquity() {
   );
   
   const nodesToProcess = [];
-  const priceRegex = /\d[\d,]*\s*원/; 
+  const priceRegex = /(?:[₩￦]\s*\d[\d,]*|\d[\d,]*원)/;
 
-  // 2. DOM을 순회하며 대상 노드 수집 (순회 중에는 DOM을 조작하지 않음)
   let node;
   while (node = walker.nextNode()) {
     if (priceRegex.test(node.textContent)) {
-      // 텍스트 노드 바로 다음 형제 요소가 이미 뱃지인지 확인 (중복 방지)
       const nextSibling = node.nextSibling;
       if (nextSibling && nextSibling.nodeType === Node.ELEMENT_NODE && nextSibling.classList.contains('sweat-badge')) {
         continue; 
@@ -44,9 +42,8 @@ function injectSweatEquity() {
   // 처리할 노드가 없으면 종료
   if (nodesToProcess.length === 0) return;
 
-  // 3. 수집된 노드에 뱃지 삽입
   isProcessing = true;
-  observer.disconnect(); // 뱃지를 추가하는 동안에는 옵저버 감지 중지 (무한 루프 방지)
+  observer.disconnect();
 
   nodesToProcess.forEach(textNode => {
     const parent = textNode.parentElement;
@@ -70,8 +67,6 @@ function injectSweatEquity() {
       badge.style.marginLeft = '4px';
       badge.style.cursor = 'help';
       badge.title = `당신의 인생 ${hours}시간과 맞바꿀 가치가 있나요?`;
-
-      // 텍스트 노드 바로 뒤에 뱃지 삽입
       textNode.after(badge);
     }
   });
@@ -83,7 +78,7 @@ function injectSweatEquity() {
 
 // 팝업에서 월급 변경 시 기존 뱃지 지우고 다시 계산
 function resetAndInject() {
-  observer.disconnect(); // 삭제 중 감지 중지
+  observer.disconnect(); 
   document.querySelectorAll('.sweat-badge').forEach(badge => badge.remove());
   observer.observe(document.body, { childList: true, subtree: true });
   
@@ -117,7 +112,6 @@ function init() {
 
 init();
 
-// 팝업 설정값 변경 이벤트
 chrome.storage.onChanged.addListener((changes, namespace) => {
   if (changes.hourlyWage) {
     MY_HOURLY_WAGE = changes.hourlyWage.newValue;
