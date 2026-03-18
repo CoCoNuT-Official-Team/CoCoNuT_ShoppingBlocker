@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../css/popup.css">
+</head>
+
+<body>
+  <h3>💸 CoCoNuT: Shopping Blocker</h3>
+
+  <select class="MoneyType" name="Money" id="moneyType">
+    <option value="Month">월급</option>
+    <option value="Daily">용돈</option>
+  </select>
+
+  <p>=====================================</p>
+
+  <!-- 월급 입력 영역 -->
+  <section id="section-month">
+    <label for="salary">월급을 입력하세요 (원)</label>
+    <input type="number" id="salary" placeholder="예: 3000000">
+    <button id="saveBtn">저장하기</button>
+    <p id="status" style="color: green; font-size: 1em; display: none; text-align: center;">저장되었습니다!</p>
+    <p style="color: gray; text-align: center;">시급은 입력된 월급 / 209시간으로 계산됩니다.</p>
+  </section>
+
+  <!-- 용돈 입력 영역 (처음엔 숨김) -->
+  <section id="section-daily" style="display: none;">
+    <label for="dailyMoney">용돈을 입력하세요 (원)</label>
+    <input type="number" id="dailyMoney" placeholder="예: 10000">
+    <button id="dailySaveBtn">저장하기</button>
+    <p id="dailyStatus" style="color: green; font-size: 1em; display: none; text-align: center;">저장되었습니다!</p>
+    <p style="color: gray; text-align: center;">용돈은 한달 (30일) 기준으로 계산됩니다.</p>
+  </section>
+  
+  <p style="color: gray; text-align: center;">금액이 변경 되지 않을시, </br> 사이트를 새로고침 해주세요.</p>
+  <footer>
+    <div style="text-align: center;">
+      <a href="https://coconut-official-website.vercel.app/" target="_blank" style="color: gray; text-align: center; ">공식 홈페이지 방문하기</a>
+    </div>
+  </footer>
+  <script src="../js/popup.js"></script>
+</body>
+
+</html>
